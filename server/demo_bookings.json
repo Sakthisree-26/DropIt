@@ -1,0 +1,296 @@
+[
+  {
+    "id": "1bab0f89-cf70-4aa3-94b6-6571434f24c3",
+    "user_id": "demo-user-01",
+    "user_name": "User 1",
+    "center_id": "eco-recycle-center-chennai",
+    "items": {
+      "category": "Mobile",
+      "brand": "Samsung Galaxy S20",
+      "condition": "Working",
+      "estimate": "\u20b92,400"
+    },
+    "status": "PENDING",
+    "location": {
+      "lat": 13.0827,
+      "lon": 80.2707,
+      "area": "T Nagar"
+    },
+    "estimated_value": "\u20b92,400",
+    "created_at": "2026-03-07T10:00:00Z",
+    "qr_code": "GARBYCLE-1BAB0F89"
+  },
+  {
+    "id": "b3cafb0a-2e33-4b63-8353-d1826e0a85b1",
+    "user_id": "demo-user-02",
+    "user_name": "User 2",
+    "center_id": "eco-recycle-center-chennai",
+    "items": {
+      "category": "Laptop",
+      "brand": "Dell Inspiron",
+      "condition": "Broken Screen",
+      "estimate": "\u20b93,200"
+    },
+    "status": "PENDING",
+    "location": {
+      "lat": 13.0524,
+      "lon": 80.2506,
+      "area": "Guindy"
+    },
+    "estimated_value": "\u20b93,200",
+    "created_at": "2026-03-07T10:00:00Z",
+    "qr_code": "GARBYCLE-B3CAFB0A"
+  },
+  {
+    "id": "25c6da1e-8ef7-4278-a2ef-8f5f2b4cfda7",
+    "user_id": "demo-user-03",
+    "user_name": "User 3",
+    "center_id": "eco-recycle-center-chennai",
+    "items": {
+      "category": "PCB",
+      "weight_kg": 2.5,
+      "type": "Motherboard",
+      "estimate": "\u20b91,800"
+    },
+    "status": "PENDING",
+    "location": {
+      "lat": 13.0569,
+      "lon": 80.2425,
+      "area": "Adyar"
+    },
+    "estimated_value": "\u20b91,800",
+    "created_at": "2026-03-07T10:00:00Z",
+    "qr_code": "GARBYCLE-25C6DA1E"
+  },
+  {
+    "id": "865ff10c-e733-40df-a45e-df5de662a42f",
+    "user_id": "demo-user-04",
+    "user_name": "User 4",
+    "center_id": "eco-recycle-center-chennai",
+    "items": {
+      "category": "Television",
+      "brand": "LG 32-inch",
+      "size": "32 inch",
+      "estimate": "\u20b92,800"
+    },
+    "status": "PENDING",
+    "location": {
+      "lat": 13.0475,
+      "lon": 80.2824,
+      "area": "Mylapore"
+    },
+    "estimated_value": "\u20b92,800",
+    "created_at": "2026-03-07T10:00:00Z",
+    "qr_code": "GARBYCLE-865FF10C"
+  },
+  {
+    "id": "b82fc615-8cbd-4233-949c-2df1bc82c719",
+    "user_id": "demo-user-05",
+    "user_name": "User 5",
+    "center_id": "eco-recycle-center-chennai",
+    "items": {
+      "category": "Washing Machine",
+      "brand": "Whirlpool",
+      "condition": "Motor Issue",
+      "estimate": "\u20b94,500"
+    },
+    "status": "PENDING",
+    "location": {
+      "lat": 13.0358,
+      "lon": 80.2453,
+      "area": "Velachery"
+    },
+    "estimated_value": "\u20b94,500",
+    "created_at": "2026-03-07T10:00:00Z",
+    "qr_code": "GARBYCLE-B82FC615"
+  },
+  {
+    "id": "4c4502c9-aa61-4237-887a-f30bcb67ff30",
+    "user_id": "demo-user-06",
+    "user_name": "User 6",
+    "center_id": "eco-recycle-center-chennai",
+    "items": {
+      "category": "Keyboard",
+      "brand": "Logitech Mechanical",
+      "condition": "Keys Missing",
+      "estimate": "\u20b9600"
+    },
+    "status": "PENDING",
+    "location": {
+      "lat": 13.0121,
+      "lon": 80.2345,
+      "area": "Palavakkam"
+    },
+    "estimated_value": "\u20b9600",
+    "created_at": "2026-03-07T10:00:00Z",
+    "qr_code": "GARBYCLE-4C4502C9"
+  },
+  {
+    "id": "151191af-f80a-4af0-becb-d4c534a6fd77",
+    "user_id": "demo-user-07",
+    "user_name": "User 7",
+    "center_id": "eco-recycle-center-chennai",
+    "items": {
+      "category": "Mouse",
+      "brand": "HP Wireless",
+      "condition": "Good",
+      "estimate": "\u20b9400"
+    },
+    "status": "PENDING",
+    "location": {
+      "lat": 13.0878,
+      "lon": 80.2785,
+      "area": "Anna Nagar"
+    },
+    "estimated_value": "\u20b9400",
+    "created_at": "2026-03-07T10:00:00Z",
+    "qr_code": "GARBYCLE-151191AF"
+  },
+  {
+    "id": "cb5aaf99-2798-4af7-9344-d25ae37b2119",
+    "user_id": "demo-user-08",
+    "user_name": "User 8",
+    "center_id": "eco-recycle-center-chennai",
+    "items": {
+      "category": "Printer",
+      "brand": "Canon",
+      "condition": "Ink Dried",
+      "estimate": "\u20b91,200"
+    },
+    "status": "PENDING",
+    "location": {
+      "lat": 13.1067,
+      "lon": 80.0969,
+      "area": "Ambattur"
+    },
+    "estimated_value": "\u20b91,200",
+    "created_at": "2026-03-07T10:00:00Z",
+    "qr_code": "GARBYCLE-CB5AAF99"
+  },
+  {
+    "id": "720d8184-17fa-4f8e-bd34-6979a96f5c24",
+    "user_id": "demo-user-09",
+    "user_name": "User 9",
+    "center_id": "eco-recycle-center-chennai",
+    "items": {
+      "category": "Mobile",
+      "brand": "iPhone 11",
+      "condition": "Cracked Back",
+      "estimate": "\u20b98,500"
+    },
+    "status": "PENDING",
+    "location": {
+      "lat": 13.1185,
+      "lon": 80.2874,
+      "area": "Kilpauk"
+    },
+    "estimated_value": "\u20b98,500",
+    "created_at": "2026-03-07T10:00:00Z",
+    "qr_code": "GARBYCLE-720D8184"
+  },
+  {
+    "id": "2c983ac2-2015-4bd9-8d4b-0062edc15610",
+    "user_id": "demo-user-10",
+    "user_name": "User 10",
+    "center_id": "eco-recycle-center-chennai",
+    "items": {
+      "category": "Tablet",
+      "brand": "Samsung Tab",
+      "condition": "Screen Issue",
+      "estimate": "\u20b92,400"
+    },
+    "status": "PENDING",
+    "location": {
+      "lat": 13.0543,
+      "lon": 80.1768,
+      "area": "Porur"
+    },
+    "estimated_value": "\u20b92,400",
+    "created_at": "2026-03-07T10:00:00Z",
+    "qr_code": "GARBYCLE-2C983AC2"
+  },
+  {
+    "id": "bb4ad3e3-45cb-4647-ac20-d7f139f87880",
+    "user_id": "demo-user-11",
+    "user_name": "User 11",
+    "center_id": "eco-recycle-center-chennai",
+    "items": {
+      "category": "Router",
+      "brand": "TP-Link",
+      "condition": "Working",
+      "estimate": "\u20b9800"
+    },
+    "status": "PENDING",
+    "location": {
+      "lat": 13.0475,
+      "lon": 80.235,
+      "area": "Kotturpuram"
+    },
+    "estimated_value": "\u20b9800",
+    "created_at": "2026-03-07T10:00:00Z",
+    "qr_code": "GARBYCLE-BB4AD3E3"
+  },
+  {
+    "id": "9c40c553-3c07-42e7-abe0-d075369350d0",
+    "user_id": "demo-user-12",
+    "user_name": "User 12",
+    "center_id": "eco-recycle-center-chennai",
+    "items": {
+      "category": "Speaker",
+      "brand": "JBL",
+      "condition": "Battery Dead",
+      "estimate": "\u20b91,000"
+    },
+    "status": "PENDING",
+    "location": {
+      "lat": 13.0338,
+      "lon": 80.2574,
+      "area": "Thiruvanmiyur"
+    },
+    "estimated_value": "\u20b91,000",
+    "created_at": "2026-03-07T10:00:00Z",
+    "qr_code": "GARBYCLE-9C40C553"
+  },
+  {
+    "id": "1f31d398-010f-4f8a-a8ad-5325418edeb2",
+    "user_id": "demo-user-13",
+    "user_name": "User 13",
+    "center_id": "eco-recycle-center-chennai",
+    "items": {
+      "category": "Smartwatch",
+      "brand": "Fitbit",
+      "condition": "Strap Broken",
+      "estimate": "\u20b91,500"
+    },
+    "status": "PENDING",
+    "location": {
+      "lat": 13.0199,
+      "lon": 80.2571,
+      "area": "Neelankarai"
+    },
+    "estimated_value": "\u20b91,500",
+    "created_at": "2026-03-07T10:00:00Z",
+    "qr_code": "GARBYCLE-1F31D398"
+  },
+  {
+    "id": "8863e9c5-f87c-4b39-a268-57597a09c340",
+    "user_id": "demo-user-14",
+    "user_name": "User 14",
+    "center_id": "eco-recycle-center-chennai",
+    "items": {
+      "category": "Headphones",
+      "brand": "Sony WH-1000XM3",
+      "condition": "One Side Dead",
+      "estimate": "\u20b92,200"
+    },
+    "status": "PENDING",
+    "location": {
+      "lat": 13.1143,
+      "lon": 80.2348,
+      "area": "Vadapalani"
+    },
+    "estimated_value": "\u20b92,200",
+    "created_at": "2026-03-07T10:00:00Z",
+    "qr_code": "GARBYCLE-8863E9C5"
+  }
+]

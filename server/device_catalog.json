@@ -1,0 +1,50 @@
+{
+  "Mobile": {
+    "default": { "min": 2500, "max": 12000 },
+    "models": {
+      "iphone 11": { "min": 11000, "max": 18000 },
+      "iphone 12": { "min": 18000, "max": 32000 },
+      "iphone 13": { "min": 26000, "max": 42000 },
+      "samsung galaxy s20": { "min": 9000, "max": 18000 },
+      "samsung galaxy s21": { "min": 13000, "max": 24000 },
+      "redmi note 10": { "min": 4500, "max": 9000 },
+      "oneplus 9": { "min": 11000, "max": 21000 }
+    }
+  },
+  "Laptop": {
+    "default": { "min": 9000, "max": 35000 },
+    "models": {
+      "dell inspiron": { "min": 12000, "max": 28000 },
+      "hp pavilion": { "min": 12000, "max": 30000 },
+      "lenovo ideapad": { "min": 11000, "max": 26000 },
+      "macbook air": { "min": 30000, "max": 70000 }
+    }
+  },
+  "Television": {
+    "default": { "min": 2500, "max": 12000 }
+  },
+  "Washing Machine": {
+    "default": { "min": 3000, "max": 14000 }
+  },
+  "Printer": {
+    "default": { "min": 1200, "max": 6000 }
+  },
+  "Microwave": {
+    "default": { "min": 1500, "max": 7000 }
+  },
+  "Battery": {
+    "default": { "min": 100, "max": 400 }
+  },
+  "Keyboard": {
+    "default": { "min": 150, "max": 1200 }
+  },
+  "Mouse": {
+    "default": { "min": 100, "max": 600 }
+  },
+  "PCB": {
+    "default": { "min": 500, "max": 3000 }
+  },
+  "Player": {
+    "default": { "min": 400, "max": 2500 }
+  }
+}
