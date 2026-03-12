@@ -19,13 +19,7 @@ from database import get_db
 from MLService import classifier
 from LogisticsService import optimize_route
 from uuid import UUID
-from valuation_service import (
-    generate_questions_with_llm,
-    get_baseline_value,
-    compute_clarification_multiplier,
-    generate_explanation_with_llm,
-    infer_specs_with_llm,
-)
+from valuation_service import valuate_device
 
 load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env")
 
@@ -474,13 +468,16 @@ async def compare_route(request: OptimizeRouteRequest):
 async def estimate_questions(file: UploadFile = File(...)):
     if not file.content_type.startswith("image/"):
         raise HTTPException(status_code=400, detail="INVALID FILE TYPE. WE ONLY ACCEPT IMAGES.")
-
+    
     image_bytes = await file.read()
     prediction_data = classifier.predict(image_bytes)
     category = prediction_data.get("label", "Mobile")
     top_predictions = prediction_data.get("top_predictions", [])
-    questions = await generate_questions_with_llm(category, top_predictions)
-
+    
+    from question_schema import CATEGORY_SCHEMA
+    schema = CATEGORY_SCHEMA.get(category, CATEGORY_SCHEMA.get("Mobile"))
+    questions = schema.get("fields", [])
+    
     return {
         "CLASSIFICATION": category,
         "TOP_PREDICTIONS": top_predictions,
@@ -568,123 +565,20 @@ async def estimate_price(
 ):
     if not file.content_type.startswith("image/"):
         raise HTTPException(status_code=400, detail="INVALID FILE TYPE. WE ONLY ACCEPT IMAGES.")
-    
     try:
         image_bytes = await file.read()
-        
-        clarification_data = {}
+        user_inputs = {}
         if clarifications:
             try:
-                clarification_data = json.loads(clarifications)
+                user_inputs = json.loads(clarifications)
             except Exception:
-                clarification_data = {}
-
-        # Call the ML Service pipeline
-        prediction_data = classifier.predict(image_bytes)
-        prediction = prediction_data["label"]
-        confidence = prediction_data.get("confidence", 0.0)
-        top_predictions = prediction_data.get("top_predictions", [])
-        decision_reason = prediction_data.get("decision_reason", "")
-        
-        # Smart override: Use brand/model to correct wrong predictions
-        brand = str(clarification_data.get("brand", "") or "").lower()
-        model = str(clarification_data.get("model", "") or "").lower()
-        
-        # Mobile/Phone brands
-        if any(brand_name in brand for brand_name in ["samsung", "apple", "iphone", "xiaomi", "oppo", "vivo", "oneplus", "motorola", "nokia", "google", "pixel"]):
-            if "galaxy" in model or "iphone" in model or "pixel" in model or "redmi" in model:
-                prediction = "Mobile"
-                confidence = max(0.95, confidence)
-                decision_reason = f"Override: Brand '{brand}' + model '{model}' indicates Mobile device"
-                
-        # Laptop brands
-        elif any(brand_name in brand for brand_name in ["dell", "hp", "lenovo", "asus", "acer", "apple", "macbook", "thinkpad"]):
-            if "laptop" in model or "macbook" in model or "thinkpad" in model or "inspiron" in model:
-                prediction = "Laptop"
-                confidence = max(0.95, confidence)
-                decision_reason = f"Override: Brand '{brand}' + model '{model}' indicates Laptop"
-                
-        # TV brands  
-        elif any(brand_name in brand for brand_name in ["sony", "lg", "samsung", "panasonic", "tcl", "hisense"]):
-            if "tv" in model or "oled" in model or "qled" in model or "smart" in model:
-                prediction = "Television"
-                confidence = max(0.95, confidence)
-                decision_reason = f"Override: Brand '{brand}' + model '{model}' indicates TV"
-        defect_data = analyze_defects(image_bytes, prediction)
-        market_data = await get_market_factors()
-        
-        model_text = str(clarification_data.get("model", "") or "")
-        inferred_specs = await infer_specs_with_llm(prediction, top_predictions, clarification_data)
-        merged_clarifications = {
-            **clarification_data,
-            **{k: v for k, v in inferred_specs.items() if v not in [None, ""]}
-        }
-        baseline = get_baseline_value(prediction, model_text)
-        band = (baseline.get("min", 1200), baseline.get("max", 6000))
-        midpoint = (band[0] + band[1]) / 2
-
-        confidence_multiplier = clamp(0.75 + confidence * 0.45, 0.75, 1.2)
-        market_multiplier = market_data.get("MARKET_MULTIPLIER", 1.0)
-        defect_multiplier = defect_data.get("defect_multiplier", 1.0)
-        clarification_multiplier = compute_clarification_multiplier(merged_clarifications)
-
-        ai_multiplier = clamp(confidence_multiplier * market_multiplier * defect_multiplier * clarification_multiplier, 0.35, 1.35)
-        adjusted_value = int(max(50, midpoint * ai_multiplier))
-        estimated_price = f"₹{adjusted_value:,}"
-        confidence_pct = int(confidence * 100)
-        rationale = [
-            f"Category detected: {prediction}",
-            f"Model confidence: {confidence_pct}%",
-            f"Base category benchmark: ₹{band[0]:,} to ₹{band[1]:,}",
-            f"Market feed: {market_data.get('SOURCE', 'fallback')} (USDINR {market_data.get('USD_INR')}, Copper {market_data.get('COPPER_USD_LB')})",
-            "Final single estimate uses confidence, defect scan, inferred specs, and live market factor",
-        ]
-        if inferred_specs:
-            rationale.append(f"AI inferred specs: {inferred_specs}")
-        if decision_reason:
-            rationale.append(f"Model decision: {decision_reason}")
-        if confidence < 0.40:
-            rationale.append("Low confidence: please upload a clearer image for better accuracy")
-
-        llm_explanation = await generate_explanation_with_llm({
-            "classification": prediction,
-            "confidence": confidence,
-            "clarifications": merged_clarifications,
-            "midpoint": midpoint,
-            "ai_multiplier": ai_multiplier,
-            "adjusted_value": adjusted_value,
-            "estimated_value": estimated_price,
-            "defect_log": defect_data.get("defect_log", []),
-            "market_source": market_data.get("SOURCE", "fallback"),
-        })
-        
-        return {
-            "CLASSIFICATION": prediction,
-            "ESTIMATED_VALUE": estimated_price,
-            "CONFIDENCE": confidence,
-            "TOP_PREDICTIONS": top_predictions,
-            "PRICE_RATIONALE": rationale,
-            "DECISION_REASON": decision_reason,
-            "ORIGINAL_VALUE": int(midpoint),
-            "AI_MULTIPLIER": round(ai_multiplier, 4),
-            "ADJUSTED_VALUE": adjusted_value,
-            "CONFIDENCE_MULTIPLIER": round(confidence_multiplier, 4),
-            "MARKET_MULTIPLIER": round(market_multiplier, 4),
-            "DEFECT_MULTIPLIER": round(defect_multiplier, 4),
-            "CLARIFICATION_MULTIPLIER": round(clarification_multiplier, 4),
-            "DEFECT_LOG": defect_data.get("defect_log", []),
-            "CLARIFICATIONS": clarification_data,
-            "INFERRED_SPECS": inferred_specs,
-            "MERGED_DEVICE_DETAILS": merged_clarifications,
-            "LLM_EXPLANATION": llm_explanation,
-            "MARKET_SOURCE": market_data.get("SOURCE", "fallback"),
-            "MODEL_MODE": prediction_data.get("mode", "unknown"),
-            "MESSAGE": f"IDENTIFIED AS {prediction.upper()} WITH {int(confidence * 100)}% CONFIDENCE.",
-            "MOCK_MODE": prediction_data.get("is_mock", classifier.is_mock)
-        }
-        
+                pass
+        from valuation_service import valuate_device
+        result = await valuate_device(image_bytes, user_inputs)
+        return result
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"AI BRAIN FART: {str(e)}")
+        print(f"Exception in estimate_price: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
 
 @app.post("/optimize-route")
 async def handle_optimize_route(request: OptimizeRouteRequest):

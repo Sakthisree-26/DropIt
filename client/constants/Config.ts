@@ -12,7 +12,7 @@ import Constants from 'expo-constants';
 
 // 🚨 IMPORTANT: Replace with your Mac's local IP for real device testing
 // Find it with: ifconfig | grep "inet " | grep -v 127.0.0.1
-const LOCAL_IP = '192.168.1.43'; // <-- YOUR MAC'S CURRENT IP
+const LOCAL_IP = '192.168.42.226'; // <-- YOUR MAC'S CURRENT IP
 
 const getBaseUrl = () => {
   if (__DEV__) {

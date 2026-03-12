@@ -112,7 +112,7 @@ def train_model():
                 scheduler.step()
 
             epoch_loss = running_loss / dataset_sizes[phase]
-            epoch_acc = running_corrects.double() / dataset_sizes[phase]
+            epoch_acc = running_corrects.float().cpu().item() / dataset_sizes[phase]
 
             print(f"{phase.capitalize()} Loss: {epoch_loss:.4f} Acc: {epoch_acc:.4f}")
 
@@ -123,7 +123,7 @@ def train_model():
                 
         print()
 
-    print(f"🎉 Training Complete! Best Val Acc: {best_acc:4f}")
+    print(f"🎉 Training Complete! Best Val Acc: {best_acc:.4f}")
 
     # Load best model weights
     model.load_state_dict(best_model_wts)
@@ -150,7 +150,7 @@ def train_model():
              test_corrects += torch.sum(preds == labels.data)
              
     test_loss = test_loss / dataset_sizes['test']
-    test_acc = test_corrects.double() / dataset_sizes['test']
+    test_acc = test_corrects.float().cpu().item() / dataset_sizes['test']
     print(f"📊 Test Loss: {test_loss:.4f} Test Acc: {test_acc:.4f}")
 
 if __name__ == '__main__':

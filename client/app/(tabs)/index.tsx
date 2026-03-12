@@ -27,10 +27,11 @@ const isIosSimulator = Platform.OS === 'ios' && !Constants.isDevice;
 interface EstimateResult {
   classification: string;
   estimatedValue: string;
+  currency: string;
   confidence: number;
-  inferredSpecs: Record<string, string>;
   explanation: string;
   rationale: string[];
+  metalBreakdown: { name: string; amount: number; value: number }[];
 }
 
 // ─── Main Screen ──────────────────────────────────────────────────────────────
@@ -161,17 +162,18 @@ export default function UserScreen() {
 
       const data = await response.json();
 
-      if (!response.ok || !data.CLASSIFICATION) {
+      if (!response.ok || !data.estimate) {
         throw new Error(data.MESSAGE || 'Could not get estimate.');
       }
 
       setResult({
-        classification: String(data.CLASSIFICATION || 'Unknown'),
-        estimatedValue: String(data.ESTIMATED_VALUE || data.ADJUSTED_VALUE || '₹0'),
-        confidence:     Number(data.CONFIDENCE || 0),
-        inferredSpecs:  data.INFERRED_SPECS || {},
-        explanation:    data.LLM_EXPLANATION || '',
-        rationale:      data.PRICE_RATIONALE || [],
+        classification: String(data.category || 'Unknown'),
+        estimatedValue: String(data.estimate || '0'),
+        currency:       String(data.currency || 'INR'),
+        confidence:     Number(data.category_confidence || 0),
+        explanation:    data.breakdown?.headline || '',
+        rationale:      data.breakdown?.factors || [],
+        metalBreakdown: data.breakdown?.metal_breakdown?.items || [],
       });
       animateResultIn();
     } catch (err: any) {
@@ -309,28 +311,28 @@ export default function UserScreen() {
           {/* Big price */}
           <View style={styles.priceBox}>
             <Text style={styles.priceLabel}>Your device is worth</Text>
-            <Text style={styles.priceValue}>{result.estimatedValue}</Text>
+            <Text style={styles.priceValue}>{result.currency === 'INR' ? '₹' : result.currency} {result.estimatedValue}</Text>
             <Text style={styles.priceCategory}>{result.classification}  ·  {Math.round(result.confidence * 100)}% match</Text>
           </View>
-
-          {/* AI-inferred specs */}
-          {Object.keys(result.inferredSpecs).length > 0 && (
-            <View style={styles.specsBox}>
-              <Text style={styles.specsTitle}>AI figured out these specs</Text>
-              {Object.entries(result.inferredSpecs).map(([k, v]) => (
-                <View key={k} style={styles.specRow}>
-                  <Text style={styles.specKey}>{k.replace(/_/g, ' ')}</Text>
-                  <Text style={styles.specVal}>{String(v)}</Text>
-                </View>
-              ))}
-            </View>
-          )}
 
           {/* Explanation */}
           {!!result.explanation && (
             <View style={styles.explainBox}>
               <Text style={styles.explainTitle}>Why this price?</Text>
               <Text style={styles.explainText}>{result.explanation}</Text>
+            </View>
+          )}
+
+          {/* Metal Breakdown */}
+          {result.metalBreakdown && result.metalBreakdown.length > 0 && (
+            <View style={styles.specsBox}>
+              <Text style={styles.specsTitle}>Metal Breakdown & Recovery</Text>
+              {result.metalBreakdown.map((item, i) => (
+                <View key={i} style={styles.specRow}>
+                  <Text style={styles.specKey}>{item.name} ({item.amount}g)</Text>
+                  <Text style={styles.specVal}>{result.currency === 'INR' ? '₹' : result.currency} {item.value}</Text>
+                </View>
+              ))}
             </View>
           )}
 
